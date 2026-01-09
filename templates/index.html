@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="generator-box">
+        <h1>Генератор случайных чисел</h1>
+        <p class="subtitle">Генерируйте случайные числа от 1 до 1000</p>
+        
+        {% if not session.user_id %}
+        <div class="info-box">
+            <p>Для генерации числа необходимо зарегистрироваться</p>
+            <button id="generateBtn" class="btn btn-primary">Сгенерировать число</button>
+        </div>
+        {% else %}
+        <div class="generator-content">
+            <div id="result" class="result-box"></div>
+            <button id="generateBtn" class="btn btn-primary">Сгенерировать число</button>
+            <div id="message" class="message"></div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.getElementById('generateBtn').addEventListener('click', function() {
+    {% if not session.user_id %}
+    window.location.href = "{{ url_for('register') }}";
+    {% else %}
+    fetch('{{ url_for("generate_number") }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        const resultBox = document.getElementById('result');
+        const messageDiv = document.getElementById('message');
+        
+        if (data.success) {
+            resultBox.innerHTML = `<div class="number-display">${data.number}</div>`;
+            resultBox.style.display = 'block';
+            messageDiv.innerHTML = '';
+            
+            if (data.trial_used) {
+                messageDiv.innerHTML = '<p class="warning">Пробная генерация использована. Для продолжения необходима подписка.</p>';
+            }
+        } else if (data.needs_subscription) {
+            resultBox.style.display = 'none';
+            messageDiv.innerHTML = '<p class="error">Необходима подписка для генерации чисел. <a href="{{ url_for("payment") }}">Оформить подписку</a></p>';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('message').innerHTML = '<p class="error">Произошла ошибка. Попробуйте позже.</p>';
+    });
+    {% endif %}
+});
+</script>
+{% endblock %}

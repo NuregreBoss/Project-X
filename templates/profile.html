@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="profile-content">
+        <div class="profile-info">
+            <h1>Профиль пользователя</h1>
+            <div class="info-card">
+                <h2>Информация</h2>
+                <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Дата регистрации:</strong> {{ user.created_at[:10] }}</p>
+                <p><strong>Пробная генерация:</strong> {% if user.trial_used %}Использована{% else %}Доступна{% endif %}</p>
+                <p><strong>Подписка:</strong> 
+                    {% if subscription_active %}
+                        Активна до {{ user.subscription_expires_at[:10] }}
+                    {% else %}
+                        Не активна
+                    {% endif %}
+                </p>
+            </div>
+            
+            <div class="info-card">
+                <h2>Статистика</h2>
+                <p><strong>Всего сгенерировано чисел:</strong> {{ numbers|length }}</p>
+                <p><strong>Всего платежей:</strong> {{ payment_stats.count }}</p>
+                <p><strong>Потрачено:</strong> {{ "%.2f"|format(payment_stats.total or 0) }} ₽</p>
+            </div>
+            
+            {% if not subscription_active %}
+            <div class="info-card">
+                <a href="{{ url_for('payment') }}" class="btn btn-primary">Оформить подписку</a>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="chart-section">
+            <h2>Диаграмма сгенерированных чисел</h2>
+            {% if numbers %}
+            <canvas id="numbersChart" width="400" height="200"></canvas>
+            <div class="chart-info">
+                <p>Всего чисел: {{ numbers|length }}</p>
+            </div>
+            {% else %}
+            <p class="no-data">Вы еще не сгенерировали ни одного числа</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if numbers %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const numbers = {{ numbers_list|tojson }};
+const ctx = document.getElementById('numbersChart').getContext('2d');
+
+// Группируем числа по диапазонам для гистограммы
+const ranges = {
+    '1-100': 0,
+    '101-200': 0,
+    '201-300': 0,
+    '301-400': 0,
+    '401-500': 0,
+    '501-600': 0,
+    '601-700': 0,
+    '701-800': 0,
+    '801-900': 0,
+    '901-1000': 0
+};
+
+numbers.forEach(num => {
+    const range = Math.floor((num - 1) / 100) * 100 + 1;
+    const rangeKey = `${range}-${range + 99}`;
+    if (ranges[rangeKey] !== undefined) {
+        ranges[rangeKey]++;
+    }
+});
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: Object.keys(ranges),
+        datasets: [{
+            label: 'Количество чисел',
+            data: Object.values(ranges),
+            backgroundColor: 'rgba(100, 100, 100, 0.6)',
+            borderColor: 'rgba(80, 80, 80, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                }
+            }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

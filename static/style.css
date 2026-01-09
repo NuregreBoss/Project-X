@@ -1,0 +1,386 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #333;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo svg {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+.profile-menu {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.profile-link, .logout-link, .auth-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.profile-link:hover, .logout-link:hover, .auth-links a:hover {
+    background: #444;
+}
+
+.auth-links {
+    display: flex;
+    gap: 1rem;
+}
+
+main {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.generator-box {
+    background: #2a2a2a;
+    border-radius: 15px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin: 2rem auto;
+    max-width: 600px;
+}
+
+.generator-box h1 {
+    color: #fff;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.info-box {
+    padding: 2rem;
+    background: #333;
+    border-radius: 10px;
+    margin-top: 2rem;
+}
+
+.generator-content {
+    margin-top: 2rem;
+}
+
+.result-box {
+    display: none;
+    margin: 2rem 0;
+}
+
+.number-display {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #555 0%, #333 100%);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: inline-block;
+    min-width: 200px;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    background: #555;
+    color: #fff;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #666 0%, #444 100%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #777 0%, #555 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn-large {
+    padding: 1.5rem 3rem;
+    font-size: 1.3rem;
+}
+
+.message {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+.message .warning {
+    color: #ffaa00;
+    background: rgba(255, 170, 0, 0.1);
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+.message .error {
+    color: #ff6666;
+    background: rgba(255, 102, 102, 0.1);
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+.message a {
+    color: #88ccff;
+    text-decoration: underline;
+}
+
+.auth-box, .payment-box {
+    background: #2a2a2a;
+    border-radius: 15px;
+    padding: 3rem;
+    max-width: 500px;
+    margin: 2rem auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.auth-box h1, .payment-box h1 {
+    color: #fff;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #ccc;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #444;
+    border-radius: 5px;
+    background: #333;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #666;
+    background: #3a3a3a;
+}
+
+.error-message {
+    background: rgba(255, 102, 102, 0.2);
+    color: #ff6666;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 102, 102, 0.3);
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #aaa;
+}
+
+.auth-link a {
+    color: #88ccff;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+.payment-box {
+    text-align: center;
+}
+
+.subscription-info {
+    background: #333;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.subscription-info h2 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #fff;
+    margin: 1rem 0;
+}
+
+.features {
+    list-style: none;
+    text-align: left;
+    margin-top: 2rem;
+}
+
+.features li {
+    padding: 0.5rem 0;
+    color: #ccc;
+    border-bottom: 1px solid #444;
+}
+
+.features li:last-child {
+    border-bottom: none;
+}
+
+.features li:before {
+    content: "✓ ";
+    color: #88ccff;
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+.info-text {
+    color: #aaa;
+    margin: 1rem 0;
+    font-style: italic;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #88ccff;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.profile-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.profile-info, .chart-section {
+    background: #2a2a2a;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.info-card {
+    background: #333;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.info-card h2 {
+    color: #fff;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.info-card p {
+    color: #ccc;
+    margin: 0.5rem 0;
+    line-height: 1.6;
+}
+
+.chart-section {
+    text-align: center;
+}
+
+.chart-section h2 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+
+.chart-info {
+    margin-top: 1rem;
+    color: #aaa;
+}
+
+.no-data {
+    color: #888;
+    font-style: italic;
+    padding: 2rem;
+}
+
+footer {
+    background: #1a1a1a;
+    padding: 1.5rem;
+    text-align: center;
+    color: #666;
+    margin-top: auto;
+}
+
+@media (max-width: 768px) {
+    .profile-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .generator-box h1 {
+        font-size: 2rem;
+    }
+    
+    .number-display {
+        font-size: 3rem;
+        padding: 1.5rem;
+    }
+}

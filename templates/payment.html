@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Оплата подписки{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="payment-box">
+        <h1>Оплата подписки</h1>
+        <div class="subscription-info">
+            <h2>Подписка на месяц</h2>
+            <p class="price">100 ₽</p>
+            <ul class="features">
+                <li>Неограниченная генерация чисел</li>
+                <li>Доступ к статистике</li>
+                <li>История всех сгенерированных чисел</li>
+            </ul>
+        </div>
+        <form method="POST" action="{{ url_for('payment') }}">
+            <div class="payment-method">
+                <p class="info-text">Это демо-версия. Нажмите кнопку ниже для фиктивной оплаты.</p>
+            </div>
+            <button type="submit" class="btn btn-primary btn-large">Я оплатил</button>
+        </form>
+        <a href="{{ url_for('index') }}" class="back-link">Вернуться на главную</a>
+    </div>
+</div>
+{% endblock %}
