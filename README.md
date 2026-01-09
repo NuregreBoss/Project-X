@@ -18,12 +18,29 @@
 pip install -r requirements.txt
 ```
 
-2. Запустите приложение:
+2. Создайте файл `.env` на основе `.env.example`:
+```bash
+# Скопируйте .env.example в .env и заполните значения
+cp .env.example .env
+```
+
+Или создайте `.env` файл вручную со следующим содержимым:
+```
+TELEGRAM_BOT_TOKEN=ваш_токен_telegram_бота
+FLASK_SECRET_KEY=ваш_секретный_ключ
+```
+
+3. Запустите веб-приложение:
 ```bash
 python app.py
 ```
 
-3. Откройте браузер и перейдите по адресу:
+4. Или запустите Telegram бота:
+```bash
+python main.py
+```
+
+5. Откройте браузер и перейдите по адресу:
 ```
 http://localhost:5000
 ```

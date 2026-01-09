@@ -1,14 +1,19 @@
 import random
 import logging
 import sys
+import os
 
 try:
     from telegram import Update
     from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
+    from dotenv import load_dotenv
 except ImportError as e:
-    print("Error importing telegram library. Please install it with: pip install python-telegram-bot")
+    print("Error importing telegram library. Please install it with: pip install python-telegram-bot python-dotenv")
     print(f"Import error: {e}")
     sys.exit(1)
+
+# Загружаем переменные окружения из .env файла
+load_dotenv()
 
 # Check version compatibility
 try:
@@ -29,14 +34,14 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Read bot token from file
+# Read bot token from environment variable
 def get_bot_token():
-    try:
-        with open('123.txt', 'r') as f:
-            return f.read().strip()
-    except FileNotFoundError:
-        logger.error("Token file '123.txt' not found!")
+    token = os.getenv('TELEGRAM_BOT_TOKEN')
+    if not token:
+        logger.error("TELEGRAM_BOT_TOKEN not found in .env file!")
+        logger.error("Please create .env file with TELEGRAM_BOT_TOKEN=your_token")
         return None
+    return token
 
 # Command handlers
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -61,7 +66,7 @@ def main():
     # Get bot token
     token = get_bot_token()
     if not token:
-        logger.error("Bot token not found. Please check 123.txt file.")
+        logger.error("Bot token not found. Please check .env file.")
         return
     
     # Create the Application
