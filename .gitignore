@@ -51,5 +51,5 @@ Thumbs.db
 .env
 .env.local
 
-# Token file (опционально, если не хотите загружать токен)
-# 123.txt
+# Token file - приватный токен Telegram бота
+123.txt
